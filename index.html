@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vibe Coding For Beginners – Live Interactive Event</title>
+  <meta name="description" content="Join the live Vibe Coding For Beginners event and learn coding interactively with live code sandbox sessions. Start coding instantly, even with zero experience." />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef9ff',
+              100: '#d9f0ff',
+              200: '#b3e1ff',
+              300: '#7cc8ff',
+              400: '#38a9ff',
+              500: '#0f8cf5',
+              600: '#006ed1',
+              700: '#0056a3',
+              800: '#003e75',
+              900: '#00284d',
+            },
+          },
+          boxShadow: {
+            soft: '0 16px 40px rgba(15, 148, 255, 0.18)',
+          },
+          borderRadius: {
+            '3xl': '1.75rem',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased font-sans">
+  <div class="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-100">
+    <!-- Header (Brand Only) -->
+    <header class="border-b border-slate-100/80 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70">
+      <div class="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="h-10 w-10 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center shadow-md">
+            <span class="text-white font-semibold text-lg">VC</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-sm font-semibold tracking-tight text-slate-900">Vibe Coding</span>
+            <span class="text-xs text-slate-500">Live Beginner Event</span>
+          </div>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 text-xs font-medium text-brand-700 bg-brand-50 border border-brand-100 rounded-full px-3 py-1">
+          <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500 mr-1"></span>
+          Seats filling fast – Live online
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="relative overflow-hidden">
+        <div class="absolute inset-x-0 -top-40 -z-10 transform-gpu blur-3xl opacity-70">
+          <div class="mx-auto h-72 max-w-5xl bg-gradient-to-r from-brand-100 via-sky-100 to-indigo-100 rounded-3xl"></div>
+        </div>
+
+        <div class="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 lg:px-8 lg:pt-16 lg:pb-20">
+          <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <!-- Left: Copy -->
+            <div class="space-y-6">
+              <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 border border-emerald-100 shadow-sm">
+                <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                <p class="text-xs font-medium text-emerald-700">
+                  LIVE EVENT • Beginner Friendly • Limited Seats
+                </p>
+              </div>
+
+              <div class="space-y-3">
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900">
+                  Vibe Coding For Beginners
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-600 max-w-xl">
+                  Vibe Coding For Beginners – a live, interactive event where you learn real-world coding by doing, not just watching. No experience required.
+                </p>
+              </div>
+
+              <!-- Countdown + key bullets -->
+              <div class="flex flex-col gap-4 rounded-2xl bg-white/80 border border-slate-100 shadow-soft p-4 sm:p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">
+                      Next live session starts in
+                    </p>
+                    <div class="mt-1 flex items-center gap-2 text-sm text-slate-500">
+                      <svg class="h-4 w-4 text-brand-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M12 6v6h4.5m3.75 0a8.25 8.25 0 11-16.5 0 8.25 8.25 0 0116.5 0z" />
+                      </svg>
+                      <span>Reserve your seat before the timer hits zero.</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 text-center">
+                    <div class="flex flex-col bg-slate-900 text-white rounded-xl px-2 py-1.5 min-w-[3.25rem]">
+                      <span id="timer-days" class="text-base font-semibold leading-none">02</span>
+                      <span class="text-[0.6rem] uppercase tracking-wide text-slate-300 mt-0.5">Days</span>
+                    </div>
+                    <div class="flex flex-col bg-slate-900 text-white rounded-xl px-2 py-1.5 min-w-[3.25rem]">
+                      <span id="timer-hours" class="text-base font-semibold leading-none">11</span>
+                      <span class="text-[0.6rem] uppercase tracking-wide text-slate-300 mt-0.5">Hours</span>
+                    </div>
+                    <div class="flex flex-col bg-slate-900 text-white rounded-xl px-2 py-1.5 min-w-[3.25rem]">
+                      <span id="timer-minutes" class="text-base font-semibold leading-none">48</span>
+                      <span class="text-[0.6rem] uppercase tracking-wide text-slate-300 mt-0.5">Min</span>
+                    </div>
+                    <div class="flex flex-col bg-slate-900 text-white rounded-xl px-2 py-1.5 min-w-[3.25rem]">
+                      <span id="timer-seconds" class="text-base font-semibold leading-none">06</span>
+                      <span class="text-[0.6rem] uppercase tracking-wide text-slate-300 mt-0.5">Sec</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <a href="https://vcb.com"
+                     class="inline-flex items-center justify-center rounded-full bg-brand-600 hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-500 text-white text-sm sm:text-base font-semibold px-7 py-3.5 shadow-lg shadow-brand-500/40 transition transform hover:-translate-y-0.5 hover:shadow-soft">
+                    Register For The Live Event Now
+                    <svg class="ml-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 12h15m0 0L15 5.25M19.5 12 15 18.75" />
+                    </svg>
+                  </a>
+                  <p class="text-xs text-slate-500 flex items-center gap-1">
+                    <svg class="h-4 w-4 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    No prior coding experience needed. Just your laptop & internet.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Benefits bullets -->
+              <div class="grid gap-3 sm:grid-cols-3">
+                <div class="flex items-start gap-3 rounded-2xl bg-white/80 border border-slate-100 px-3 py-3 shadow-sm">
+                  <div class="mt-0.5 rounded-xl bg-brand-50 p-2">
+                    <svg class="h-5 w-5 text-brand-600" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M15.75 5.25 8.25 12l7.5 6.75" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">Learn Coding Interactively</p>
+                    <p class="text-xs text-slate-500">Follow along with live demos and guided exercises.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3 rounded-2xl bg-white/80 border border-slate-100 px-3 py-3 shadow-sm">
+                  <div class="mt-0.5 rounded-xl bg-brand-50 p-2">
+                    <svg class="h-5 w-5 text-brand-600" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 6v6l3.5 2.1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">Code Instantly</p>
+                    <p class="text-xs text-slate-500">Use the live code sandbox right in your browser.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3 rounded-2xl bg-white/80 border border-slate-100 px-3 py-3 shadow-sm">
+                  <div class="mt-0.5 rounded-xl bg-brand-50 p-2">
+                    <svg class="h-5 w-5 text-brand-600" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">Start Today</p>
+                    <p class="text-xs text-slate-500">Leave the event with your first mini-project built.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Video Card -->
+            <div class="relative">
+              <div class="absolute -inset-4 -z-10 bg-gradient-to-tr from-brand-200/50 via-sky-100/40 to-purple-100/40 rounded-3xl blur-2xl opacity-60"></div>
+              <div class="relative bg-white border border-slate-100 rounded-3xl shadow-soft overflow-hidden">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+                  <div class="flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                    <p class="text-xs font-medium text-slate-700">Live Event Preview</p>
+                  </div>
+                  <p class="text-[0.7rem] text-slate-400">Duration: 2 min</p>
+                </div>
+                <div class="aspect-w-16 aspect-h-9 bg-slate-900">
+                  <iframe class="w-full h-full border-0 rounded-none"
+                    src="https://www.youtube.com/embed/MKkif3k7BE4"
+                    title="Vibe Coding For Beginners Preview"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+                </div>
+                <div class="px-4 py-4 space-y-2">
+                  <p class="text-sm font-semibold text-slate-900">
+                    See how the interactive coding experience feels before you join live.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                    <div class="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-1 border border-slate-100">
+                      <svg class="h-3.5 w-3.5 text-brand-500" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M3.75 6.75h16.5M3.75 12h9.75m-9.75 5.25h16.5" />
+                      </svg>
+                      <span>Beginner sessions</span>
+                    </div>
+                    <div class="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-1 border border-slate-100">
+                      <svg class="h-3.5 w-3.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M9 12.75 11.25 15 15 9.75" />
+                      </svg>
+                      <span>Hands-on sandbox</span>
+                    </div>
+                    <div class="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-1 border border-slate-100">
+                      <svg class="h-3.5 w-3.5 text-amber-500" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M11.7 3.17a.75.75 0 011.35 0l8.25 17.25A.75.75 0 0120.64 22H3.36a.75.75 0 01-.66-1.08L11.7 3.17z" />
+                      </svg>
+                      <span>Live Q&amp;A</span>
+                    </div>
+                  </div>
+                  <a href="https://vcb.com"
+                     class="mt-2 inline-flex w-full items-center justify-center rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2.5 transition shadow-md hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-500">
+                    Yes, Save My Seat For Vibe Coding
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social Proof -->
+      <section class="bg-white border-y border-slate-100">
+        <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12 space-y-8">
+          <!-- Logos / As seen on -->
+          <div class="space-y-3 text-center">
+            <p class="text-xs font-semibold tracking-[0.18em] uppercase text-slate-500">
+              Trusted by learners from
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-slate-400">
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-medium">
+                <span class="h-5 w-5 rounded-full bg-slate-100"></span>
+                <span>RemoteWork Hub</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-medium">
+                <span class="h-5 w-5 rounded-full bg-slate-100"></span>
+                <span>LaunchPath Careers</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-medium">
+                <span class="h-5 w-5 rounded-full bg-slate-100"></span>
+                <span>CodeDaily</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-medium">
+                <span class="h-5 w-5 rounded-full bg-slate-100"></span>
+                <span>NextGen Skills</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats + Ratings -->
+          <div class="grid gap-6 md:grid-cols-3 items-center">
+            <div class="md:col-span-1 space-y-3">
+              <div class="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-100 px-2.5 py-1">
+                <svg class="h-3.5 w-3.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none"
+                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 12.75 11.25 15 15 9.75" />
+                </svg>
+                <span class="text-[0.7rem] font-medium text-emerald-700">
+                  4.9/5 average rating from live attendees
+                </span>
+              </div>
+              <p class="text-lg font-semibold text-slate-900">
+                Join 1,500+ beginners who wrote their first lines of code with Vibe Coding.
+              </p>
+              <p class="text-sm text-slate-500">
+                Learn in a supportive, high-energy environment designed for true beginners who want real skills, not just theory.
+              </p>
+            </div>
+            <div class="md:col-span-2 grid gap-5 sm:grid-cols-3">
+              <!-- Stat cards -->
+              <div class="rounded-2xl border border-slate-100 bg-slate-50/60 px-4 py-4">
+                <p class="text-xs text-slate-500">Average rating</p>
+                <div class="mt-1 flex items-center gap-1">
+                  <p class="text-2xl font-bold text-slate-900">4.9</p>
+                  <div class="flex items-center ml-1">
+                    <svg class="h-4 w-4 text-amber-400" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                      viewBox="0 0 20 20" aria-hidden="true">
+                      <path
+                        d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0L7.063 7.04l-4.523.36c-.833.066-1.171 1.107-.536 1.651l3.44 2.968-1.028 4.392c-.189.808.691 1.43 1.405.998L10 15.347l3.58 2.062c.713.432 1.593-.19 1.404-.998l-1.028-4.392 3.44-2.968c.635-.544.297-1.585-.536-1.65l-4.523-.361-2.07-4.157z" />
+                    </svg>
+                    <svg class="h-4 w-4 text-amber-400" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                      viewBox="0 0 20 20" aria-hidden="true">
+                      <path
+                        d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0L7.063 7.04l-4.523.36c-.833.066-1.171 1.107-.536 1.651l3.44 2.968-1.028 4.392c-.189.808.691 1.43 1.405.998L10 15.347l3.58 2.062c.713.432 1.593-.19 1.404-.998l-1.028-4.392 3.44-2.968c.635-.544.297-1.585-.536-1.65l-4.523-.361-2.07-4.157z" />
+                    </svg>
+                    <svg class="h-4 w-4 text-amber-400" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                      viewBox="0 0 20 20" aria-hidden="true">
+                      <path
+                        d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0L7.063 7.04l-4.523.36c-.833.066-1.171 1.107-.536 1.651l3.44 2.968-1.028 4.392c-.189.808.691 1.43 1.405.998L10 15.347l3.58 2.062c.713.432 1.593-.19 1.404-.998l-1.028-4.392 3.44-2.968c.635-.544.297-1.585-.536-1.65l-4.523-.361-2.07-4.157z" />
+                    </svg>
+                    <svg class="h-4 w-4 text-amber-400" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                      viewBox="0 0 20 20" aria-hidden="true">
+                      <path
+                        d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0L7.063 7.04l-4.523.36c-.833.066-1.171 1.107-.536 1.651l3.44 2.968-1.028 4.392c-.189.808.691 1.43 1.405.998L10 15.347l3.58 2.062c.713.432 1.593-.19 1.404-.998l-1.028-4.392 3.44-2.968c.635-.544.297-1.585-.536-1.65l-4.523-.361-2.07-4.157z" />
+                    </svg>
+                    <svg class="h-4 w-4 text-amber-200" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                      viewBox="0 0 20 20" aria-hidden="true">
+                      <path
+                        d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0L7.063 7.04l-4.523.36c-.833.066-1.171 1.107-.536 1.651l3.44 2.968-1.028 4.392c-.189.808.691 1.43 1.405.998L10 15.347l3.58 2.062c.713.432 1.593-.19 1.404-.998l-1.028-4.392 3.44-2.968c.635-.544.297-1.585-.536-1.65l-4.523-.361-2.07-4.157z" />
+                    </svg>
+                  </div>
+                </div>
+                <p class="mt-2 text-xs text-slate-500">Based on 900+ live feedback forms.</p>
+              </div>
+              <div class="rounded-2xl border border-slate-100 bg-white px-4 py-4">
+                <p class="text-xs text-slate-500">Attendees</p>
+                <p class="mt-1 text-2xl font-bold text-slate-900">1,500+</p>
+                <p class="mt-1 text-xs text-slate-500">Have joined the Vibe Coding beginners series.</p>
+              </div>
+              <div class="rounded-2xl border border-slate-100 bg-white px-4 py-4">
+                <p class="text-xs text-slate-500">Confidence boost</p>
+                <p class="mt-1 text-2xl font-bold text-slate-900">93%</p>
+                <p class="mt-1 text-xs text-slate-500">Report feeling confident to keep learning after the event.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonials -->
+          <div class="grid gap-6 md:grid-cols-3">
+            <article class="flex flex-col rounded-2xl border border-slate-100 bg-slate-50/80 p-4 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&w=80"
+                       alt="Photo of Sarah Lee"
+                       class="h-10 w-10 rounded-full object-cover" loading="lazy" />
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">Sarah Lee</p>
+                    <p class="text-[0.7rem] text-slate-500">Marketing Specialist, first-time coder</p>
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <svg class="h-3.5 w-3.5 text-amber-400" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                    viewBox="0 0 20 20" aria-hidden="true">
+                    <path
+                      d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0L7.063 7.04l-4.523.36c-.833.066-1.171 1.107-.536 1.651l3.44 2.968-1.028 4.392c-.189.808.691 1.43 1.405.998L10 15.347l3.58 2.062c.713.432 1.593-.19 1.404-.998l-1.028-4.392 3.44-2.968c.635-.544.297-1.585-.536-1.65l-4.523-.361-2.07-4.157z" />
+                  </svg>
+                  <span class="ml-1 text-[0.7rem] font-medium text-slate-600">5.0</span>
+                </div>
+              </div>
+              <p class="mt-3 text-sm text-slate-700">
+                “I always thought coding was too technical for me. The live sandbox made it feel like a fun game, and I actually built a landing page by the end. I left excited instead of overwhelmed.”
+              </p>
+            </article>
+
+            <article class="flex flex-col rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&w=80"
+                       alt="Photo of Daniel Cruz"
+                       class="h-10 w-10 rounded-full object-cover" loading="lazy" />
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">Daniel Cruz</p>
+                    <p class="text-[0.7rem] text-slate-500">Customer Support Rep</p>
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <svg class="h-3.5 w-3.5 text-amber-400" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                    viewBox="0 0 20 20" aria-hidden="true">
+                    <path
+                      d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0L7.063 7.04l-4.523.36c-.833.066-1.171 1.107-.536 1.651l3.44 2.968-1.028 4.392c-.189.808.691 1.43 1.405.998L10 15.347l3.58 2.062c.713.432 1.593-.19 1.404-.998l-1.028-4.392 3.44-2.968c.635-.544.297-1.585-.536-1.65l-4.523-.361-2.07-4.157z" />
+                  </svg>
+                  <span class="ml-1 text-[0.7rem] font-medium text-slate-600">4.8</span>
+                </div>
+              </div>
+              <p class="mt-3 text-sm text-slate-700">
+                “The instructor answered questions in real time and adjusted the pace based on where we were stuck. I finally understand how HTML, CSS, and JavaScript fit together.”
+              </p>
+            </article>
+
+            <article class="flex flex-col rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <img src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&w=80"
+                       alt="Photo of Priya Desai"
+                       class="h-10 w-10 rounded-full object-cover" loading="lazy" />
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">Priya Desai</p>
+                    <p class="text-[0.7rem] text-slate-500">Career Changer</p>
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <svg class="h-3.5 w-3.5 text-amber-400" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                    viewBox="0 0 20 20" aria-hidden="true">
+                    <path
+                      d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0L7.063 7.04l-4.523.36c-.833.066-1.171 1.107-.536 1.651l3.44 2.968-1.028 4.392c-.189.808.691 1.43 1.405.998L10 15.347l3.58 2.062c.713.432 1.593-.19 1.404-.998l-1.028-4.392 3.44-2.968c.635-.544.297-1.585-.536-1.65l-4.523-.361-2.07-4.157z" />
+                  </svg>
+                  <span class="ml-1 text-[0.7rem] font-medium text-slate-600">5.0</span>
+                </div>
+              </div>
+              <p class="mt-3 text-sm text-slate-700">
+                “I’ve tried pre-recorded courses before and dropped off quickly. This live event gave me momentum, clarity, and a concrete plan for my next 30 days of learning.”
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="py-12 sm:py-14 lg:py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div class="space-y-4">
+              <p class="text-xs font-semibold tracking-[0.18em] uppercase text-brand-600">
+                Features built for beginners
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                Interactive Lessons &amp; a Live Code Sandbox that make coding finally click.
+              </h2>
+              <p class="text-sm sm:text-base text-slate-600 max-w-xl">
+                Instead of long lectures, you’ll write code with the instructor in real time, see instant feedback, and get unstuck quickly in a supportive environment.
+              </p>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <!-- Interactive Lessons -->
+                <div class="rounded-2xl bg-white border border-slate-100 p-4 shadow-sm flex flex-col h-full">
+                  <div class="flex items-center gap-3">
+                    <div class="rounded-2xl bg-brand-50 p-2">
+                      <svg class="h-5 w-5 text-brand-600" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M15.75 17.25v3.75M8.25 17.25v3.75m12-10.5H3.75m16.5 0a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0120.25 20.25H3.75A2.25 2.25 0 011.5 18v-5.25A2.25 2.25 0 013.75 10.5m16.5 0V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v4.5" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-sm font-semibold text-slate-900">Interactive Lessons</p>
+                      <p class="text-xs text-slate-500">Short, focused teaching with live demos and guided exercises.</p>
+                    </div>
+                  </div>
+                  <ul class="mt-3 space-y-1.5 text-xs text-slate-500">
+                    <li class="flex items-start gap-1.5">
+                      <svg class="h-3.5 w-3.5 text-emerald-500 mt-0.5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M9 12.75 11.25 15 15 9.75" />
+                      </svg>
+                      <span>Live walkthroughs of real-world examples.</span>
+                    </li>
+                    <li class="flex items-start gap-1.5">
+                      <svg class="h-3.5 w-3.5 text-emerald-500 mt-0.5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M9 12.75 11.25 15 15 9.75" />
+                      </svg>
+                      <span>Checkpoints so you never fall behind.</span>
+                    </li>
+                    <li class="flex items-start gap-1.5">
+                      <svg class="h-3.5 w-3.5 text-emerald-500 mt-0.5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M9 12.75 11.25 15 15 9.75" />
+                      </svg>
+                      <span>Ask questions live and get answers instantly.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Live Code Sandbox -->
+                <div class="rounded-2xl bg-slate-900 text-slate-50 p-4 shadow-soft flex flex-col h-full">
+                  <div class="flex items-center gap-3">
+                    <div class="rounded-2xl bg-slate-800 p-2">
+                      <svg class="h-5 w-5 text-brand-300" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M8.25 8.25l-3 3 3 3m7.5-6l3 3-3 3M14.25 6.75l-4.5 10.5" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-sm font-semibold text-white">Live Code Sandbox</p>
+                      <p class="text-xs text-slate-300">Type, run, and tweak code in your browser—no setup.</p>
+                    </div>
+                  </div>
+                  <div class="mt-3 rounded-xl bg-slate-950/40 border border-slate-700 px-3 py-2 text-[0.7rem] font-mono">
+                    <div class="flex items-center gap-1 mb-1">
+                      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                      <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span>
+                      <span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>
+                    </div>
+                    <p class="text-brand-100">&lt;h1&gt;Hello, world!&lt;/h1&gt;</p>
+                    <p class="text-slate-300 mt-1">// Change text &amp; see it update instantly.</p>
+                  </div>
+                  <ul class="mt-3 space-y-1.5 text-xs text-slate-300">
+                    <li class="flex items-start gap-1.5">
+                      <svg class="h-3.5 w-3.5 text-emerald-400 mt-0.5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M9 12.75 11.25 15 15 9.75" />
+                      </svg>
+                      <span>No installation or tools required.</span>
+                    </li>
+                    <li class="flex items-start gap-1.5">
+                      <svg class="h-3.5 w-3.5 text-emerald-400 mt-0.5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M9 12.75 11.25 15 15 9.75" />
+                      </svg>
+                      <span>Safe environment to experiment and break things.</span>
+                    </li>
+                    <li class="flex items-start gap-1.5">
+                      <svg class="h-3.5 w-3.5 text-emerald-400 mt-0.5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M9 12.75 11.25 15 15 9.75" />
+                      </svg>
+                      <span>See your work in a live browser preview.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual / Outcomes -->
+            <div class="relative">
+              <div class="absolute -inset-4 -z-10 bg-gradient-to-tr from-brand-100 via-sky-50 to-purple-100 rounded-[2rem] blur-xl opacity-80"></div>
+              <div class="relative rounded-3xl bg-white border border-slate-100 shadow-soft p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-semibold tracking-[0.18em] uppercase text-brand-600">
+                      What you’ll walk away with
+                    </p>
+                    <p class="mt-1 text-sm font-semibold text-slate-900">
+                      From overwhelmed to coding your first mini-project.
+                    </p>
+                  </div>
+                  <div class="rounded-2xl bg-brand-50 px-3 py-1 text-[0.7rem] font-medium text-brand-700">
+                    Beginner Safe Space
+                  </div>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div class="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+                    <p class="text-xs font-semibold text-slate-600 mb-2">Before the event</p>
+                    <ul class="space-y-1.5 text-xs text-slate-500">
+                      <li class="flex items-start gap-1.5">
+                        <span class="mt-0.5 h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+                        Unsure where to start with coding.
+                      </li>
+                      <li class="flex items-start gap-1.5">
+                        <span class="mt-0.5 h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+                        Worried it’s “too technical” or “not for you”.
+                      </li>
+                      <li class="flex items-start gap-1.5">
+                        <span class="mt-0.5 h-1.5 w-1.5 rounded-full bg-slate-300"></span>
+                        Intimidated by setup, tools, and jargon.
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4">
+                    <p class="text-xs font-semibold text-emerald-700 mb-2">After the event</p>
+                    <ul class="space-y-1.5 text-xs text-emerald-700">
+                      <li class="flex items-start gap-1.5">
+                        <svg class="h-3.5 w-3.5 mt-0.5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                          viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12.75 11.25 15 15 9.75" />
+                        </svg>
+                        You’ve written and run your own code.
+                      </li>
+                      <li class="flex items-start gap-1.5">
+                        <svg class="h-3.5 w-3.5 mt-0.5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                          viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12.75 11.25 15 15 9.75" />
+                        </svg>
+                        You understand the building blocks of the web.
+                      </li>
+                      <li class="flex items-start gap-1.5">
+                        <svg class="h-3.5 w-3.5 mt-0.5" xmlns="http://www.w3.org/2000/svg" fill="none"
+                          viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12.75 11.25 15 15 9.75" />
+                        </svg>
+                        You leave with a clear 30-day practice roadmap.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div class="flex items-center gap-2 text-xs text-slate-500">
+                    <svg class="h-4 w-4 text-brand-500" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 6v6l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>One focused live session. Massive momentum.</span>
+                  </div>
+                  <a href="https://vcb.com"
+                     class="inline-flex items-center justify-center rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-6 py-2.5 shadow-md hover:shadow-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-500">
+                    Reserve My Beginner Seat
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits + Mid-Page CTA -->
+      <section class="bg-slate-900 text-slate-50 py-12 sm:py-14 lg:py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div class="space-y-4">
+              <p class="text-xs font-semibold tracking-[0.18em] uppercase text-brand-300">
+                Outcomes that actually matter
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                Learn Coding Interactively. Code Instantly. Start Today.
+              </h2>
+              <p class="text-sm sm:text-base text-slate-300 max-w-xl">
+                This isn’t about memorizing syntax—it’s about building your confidence by shipping something real, in a live environment where questions are encouraged.
+              </p>
+
+              <div class="space-y-4">
+                <div class="flex gap-3">
+                  <div class="mt-0.5 rounded-xl bg-slate-800 p-2">
+                    <svg class="h-5 w-5 text-brand-300" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 6v12m0-12L7.5 10.5M12 6l4.5 4.5" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-white">Learn Coding Interactively</p>
+                    <p class="text-xs text-slate-300 mt-1">
+                      Experience coding as a conversation, not a lecture. Watch a concept, implement it yourself, and get instant feedback from both the instructor and the sandbox.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex gap-3">
+                  <div class="mt-0.5 rounded-xl bg-slate-800 p-2">
+                    <svg class="h-5 w-5 text-emerald-300" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M4.5 19.5l15-15M9.75 4.5H19.5m0 0v9.75" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-white">Code Instantly</p>
+                    <p class="text-xs text-slate-300 mt-1">
+                      Skip the painful setup and jump straight into writing, running, and tweaking code. You’ll see your work appear in a real browser preview as you type.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex gap-3">
+                  <div class="mt-0.5 rounded-xl bg-slate-800 p-2">
+                    <svg class="h-5 w-5 text-amber-300" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 9.75V4.5m0 0L9.75 6.75M12 4.5l2.25 2.25M12 14.25v5.25m0 0L9.75 17.25M12 19.5l2.25-2.25M9.75 12H4.5m0 0L6.75 9.75M4.5 12l2.25 2.25M19.5 12h-5.25m0 0L16.5 9.75M14.25 12l2.25 2.25" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-white">Start Today</p>
+                    <p class="text-xs text-slate-300 mt-1">
+                      By the end of the live event, you’ll have a small but complete project you can show, plus a simple roadmap to keep practicing—one session at a time.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual: progress card -->
+            <div class="relative">
+              <div class="absolute -inset-4 -z-10 bg-gradient-to-tr from-brand-500/40 via-sky-400/30 to-purple-500/30 rounded-[2rem] blur-2xl opacity-80"></div>
+              <div class="relative rounded-3xl bg-slate-950/70 border border-slate-700/80 shadow-2xl p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-semibold text-brand-200">Live Event Progress</p>
+                    <p class="text-sm text-slate-300 mt-0.5">You’re one decision away from getting started.</p>
+                  </div>
+                  <div class="rounded-full bg-slate-800 px-3 py-1 text-[0.7rem] text-slate-200 flex items-center gap-1">
+                    <span class="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                    Seats remaining: <span class="font-semibold text-white">27</span>
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between text-xs text-slate-300">
+                    <span>Beginner readiness</span>
+                    <span>Zero experience required</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-emerald-400 via-brand-400 to-amber-300"></div>
+                  </div>
+
+                  <div class="grid gap-3 sm:grid-cols-3 text-[0.7rem]">
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-700 p-3 space-y-1">
+                      <p class="font-semibold text-slate-50">Step 1</p>
+                      <p class="text-slate-300">Reserve your seat</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-700 p-3 space-y-1">
+                      <p class="font-semibold text-slate-50">Step 2</p>
+                      <p class="text-slate-300">Join live &amp; follow along</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-900/80 border border-slate-700 p-3 space-y-1">
+                      <p class="font-semibold text-slate-50">Step 3</p>
+                      <p class="text-slate-300">Publish your first mini-project</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <a href="https://vcb.com"
+                     class="inline-flex w-full items-center justify-center rounded-full bg-brand-500 hover:bg-brand-400 text-slate-900 text-sm font-semibold px-6 py-2.5 shadow-lg shadow-brand-500/40 transition transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-300">
+                    Yes, I’m Ready To Start Coding Today
+                  </a>
+                  <p class="text-[0.7rem] text-slate-400 flex items-center justify-center gap-1">
+                    <svg class="h-3.5 w-3.5 text-emerald-300" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M9 12.75 11.25 15 15 9.75" />
+                    </svg>
+                    One-time registration • No subscription • Replays available for a limited time.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ + Contact Card -->
+      <section class="py-12 sm:py-14 lg:py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)]">
+          <!-- FAQ (Accordion-style details) -->
+          <div>
+            <p class="text-xs font-semibold tracking-[0.18em] uppercase text-brand-600">
+              Frequently Asked Questions
+            </p>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+              Answers to common questions about Vibe Coding For Beginners.
+            </h2>
+            <p class="mt-2 text-sm text-slate-600 max-w-xl">
+              If you’re still on the fence, these answers might help. If you don’t see your question here, reach out anytime at
+              <span class="font-medium text-slate-800">admin@vcb.com</span>.
+            </p>
+
+            <div class="mt-6 space-y-3">
+              <!-- Q1 -->
+              <details class="group rounded-2xl border border-slate-100 bg-white p-4 open:shadow-sm">
+                <summary class="flex cursor-pointer list-none items-start justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">
+                      I’ve never written a line of code. Is this event really for me?
+                    </p>
+                    <p class="mt-1 text-xs text-slate-500">
+                      Yes. The event is specifically designed for absolute beginners.
+                    </p>
+                  </div>
+                  <span class="mt-1 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-slate-100 text-slate-500 group-open:bg-brand-600 group-open:text-white transition">
+                    <svg class="h-3 w-3 group-open:hidden" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    <svg class="h-3 w-3 hidden group-open:block" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M19.5 12h-15" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="mt-3 text-xs text-slate-600 leading-relaxed">
+                  Absolutely. We assume no prior coding knowledge. You’ll start by understanding what code actually is, then move into simple, safe exercises using the live sandbox. Everything is explained in plain language, with lots of examples and space for questions.
+                </div>
+              </details>
+
+              <!-- Q2 -->
+              <details class="group rounded-2xl border border-slate-100 bg-white p-4 open:shadow-sm">
+                <summary class="flex cursor-pointer list-none items-start justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">
+                      What tools or software do I need to join the event?
+                    </p>
+                    <p class="mt-1 text-xs text-slate-500">
+                      You only need a modern browser and a stable internet connection.
+                    </p>
+                  </div>
+                  <span class="mt-1 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-slate-100 text-slate-500 group-open:bg-brand-600 group-open:text-white transition">
+                    <svg class="h-3 w-3 group-open:hidden" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    <svg class="h-3 w-3 hidden group-open:block" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M19.5 12h-15" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="mt-3 text-xs text-slate-600 leading-relaxed">
+                  No setup headaches. All you need is a laptop or desktop, a modern web browser (like Chrome, Edge, or Firefox), and a stable internet connection. The live code sandbox runs directly in your browser—no installations, no configuration, no command line required.
+                </div>
+              </details>
+
+              <!-- Q3 -->
+              <details class="group rounded-2xl border border-slate-100 bg-white p-4 open:shadow-sm">
+                <summary class="flex cursor-pointer list-none items-start justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">
+                      What exactly will I be able to do after the event?
+                    </p>
+                    <p class="mt-1 text-xs text-slate-500">
+                      You’ll build and understand a simple, real web project.
+                    </p>
+                  </div>
+                  <span class="mt-1 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-slate-100 text-slate-500 group-open:bg-brand-600 group-open:text-white transition">
+                    <svg class="h-3 w-3 group-open:hidden" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    <svg class="h-3 w-3 hidden group-open:block" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M19.5 12h-15" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="mt-3 text-xs text-slate-600 leading-relaxed">
+                  By the end, you’ll have written and run your own HTML, CSS, and a bit of JavaScript. You’ll understand how these pieces work together to power modern websites, and you’ll have a small but complete mini-project you can show to friends, colleagues, or future mentors.
+                </div>
+              </details>
+
+              <!-- Q4 -->
+              <details class="group rounded-2xl border border-slate-100 bg-white p-4 open:shadow-sm">
+                <summary class="flex cursor-pointer list-none items-start justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">
+                      What if I can’t attend the entire live event?
+                    </p>
+                    <p class="mt-1 text-xs text-slate-500">
+                      You’ll get time-limited access to a replay.
+                    </p>
+                  </div>
+                  <span class="mt-1 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-slate-100 text-slate-500 group-open:bg-brand-600 group-open:text-white transition">
+                    <svg class="h-3 w-3 group-open:hidden" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    <svg class="h-3 w-3 hidden group-open:block" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M19.5 12h-15" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="mt-3 text-xs text-slate-600 leading-relaxed">
+                  Live attendance is where the magic happens, but we know life happens. All registered attendees will receive access to a recording of the session for a limited period, so you can rewatch key parts or catch up if you miss a segment.
+                </div>
+              </details>
+
+              <!-- Q5 -->
+              <details class="group rounded-2xl border border-slate-100 bg-white p-4 open:shadow-sm">
+                <summary class="flex cursor-pointer list-none items-start justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">
+                      How interactive is this really? Can I ask questions?
+                    </p>
+                    <p class="mt-1 text-xs text-slate-500">
+                      Yes—questions and live feedback are built into the format.
+                    </p>
+                  </div>
+                  <span class="mt-1 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-slate-100 text-slate-500 group-open:bg-brand-600 group-open:text-white transition">
+                    <svg class="h-3 w-3 group-open:hidden" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    <svg class="h-3 w-3 hidden group-open:block" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M19.5 12h-15" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="mt-3 text-xs text-slate-600 leading-relaxed">
+                  The entire event is structured around interaction. You’ll be coding along in the sandbox while the instructor narrates, with dedicated pauses to check in, answer questions, and troubleshoot any issues that pop up.
+                </div>
+              </details>
+
+              <!-- Q6 -->
+              <details class="group rounded-2xl border border-slate-100 bg-white p-4 open:shadow-sm">
+                <summary class="flex cursor-pointer list-none items-start justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900">
+                      How do I secure my seat for the next live session?
+                    </p>
+                    <p class="mt-1 text-xs text-slate-500">
+                      Click any “Register” button on this page to lock in your spot.
+                    </p>
+                  </div>
+                  <span class="mt-1 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-slate-100 text-slate-500 group-open:bg-brand-600 group-open:text-white transition">
+                    <svg class="h-3 w-3 group-open:hidden" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    <svg class="h-3 w-3 hidden group-open:block" xmlns="http://www.w3.org/2000/svg" fill="none"
+                      viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M19.5 12h-15" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="mt-3 text-xs text-slate-600 leading-relaxed">
+                  Seats are limited to keep the experience personal and interactive. Click any of the “Register” or “Save My Seat” buttons on this page to go to the secure registration form and confirm your spot.
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Contact / Reminder Card -->
+          <div class="lg:pl-4">
+            <div class="mx-auto max-w-md rounded-3xl bg-white border border-slate-100 shadow-soft p-5 sm:p-6 space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="rounded-2xl bg-brand-50 p-2">
+                  <svg class="h-5 w-5 text-brand-600" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M15.75 5.25A3.75 3.75 0 1121 9a9 9 0 11-3.75-7.5z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-slate-900">Still thinking about it?</p>
+                  <p class="text-xs text-slate-500">
+                    Your first line of code is one decision away.
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-2 text-xs text-slate-600">
+                <p>
+                  If you’re curious about coding—even just a little—this live event is designed to give you a safe, structured way to try it out without pressure.
+                </p>
+                <p>
+                  Have a specific question before registering? Reach out at
+                  <span class="font-medium text-slate-900">admin@vcb.com</span> and we’ll get back to you.
+                </p>
+              </div>
+
+              <div class="space-y-3">
+                <a href="https://vcb.com"
+                   class="inline-flex w-full items-center justify-center rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-6 py-2.75 shadow-md hover:shadow-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-500">
+                  Register Now For Vibe Coding For Beginners
+                </a>
+                <p class="text-[0.7rem] text-slate-400 text-center">
+                  Limited seats to keep it interactive. When the timer hits zero, registration for this session closes.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (CTA Only + contact) -->
+    <footer class="border-t border-slate-200 bg-white">
+      <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="space-y-1 text-xs text-slate-500">
+          <p class="text-slate-600 font-medium">
+            Ready to write your first line of code?
+          </p>
+          <p>Secure your seat now and join the next live Vibe Coding For Beginners event.</p>
+          <p>Contact: <span class="font-medium text-slate-700">admin@vcb.com</span></p>
+          <p class="text-[0.7rem] text-slate-400">
+            &copy; <span id="year"></span> Vibe Coding. All rights reserved.
+          </p>
+        </div>
+        <div class="mt-2 sm:mt-0">
+          <a href="https://vcb.com"
+             class="inline-flex items-center justify-center rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-6 py-3 shadow-md hover:shadow-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-500">
+            Save My Seat Now
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Simple Countdown Timer Script -->
+  <script>
+    (function () {
+      const end = new Date();
+      end.setDate(end.getDate() + 2); // 2 days from now (example)
+      function pad(n) { return n.toString().padStart(2, '0'); }
+      function tick() {
+        const now = new Date();
+        let diff = Math.max(0, end - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff -= days * (1000 * 60 * 60 * 24);
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff -= hours * (1000 * 60 * 60);
+        const minutes = Math.floor(diff / (1000 * 60));
+        diff -= minutes * (1000 * 60);
+        const seconds = Math.floor(diff / 1000);
+
+        const dEl = document.getElementById('timer-days');
+        if (!dEl) return;
+        dEl.textContent = pad(days);
+        document.getElementById('timer-hours').textContent = pad(hours);
+        document.getElementById('timer-minutes').textContent = pad(minutes);
+        document.getElementById('timer-seconds').textContent = pad(seconds);
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    // Year in footer
+    document.addEventListener('DOMContentLoaded', function () {
+      const y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>
